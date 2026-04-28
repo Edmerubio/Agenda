@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Paciente</title>
+    <link rel="stylesheet" href="{% static 'css/editar_paciente.css' %}">
+</head>
+<body>
+
+<div class="layout-edicion">
+    <aside class="sidebar-edicion">
+        <h2>Modificar</h2>
+        <div class="info-paciente">
+            <label>Paciente actual:</label>
+            <strong>{{ paciente.nombre }} {{ paciente.apellido_paterno }}</strong>
+        </div>
+        <a href="{% url 'ver_pacientes' %}" class="btn-volver">❌ Cancelar y Volver</a>
+    </aside>
+
+    <main class="main-edicion">
+        <h1 class="titulo-edicion">Formulario de Edición</h1>
+
+        <div class="contenedor-form">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="grid-campos">
+                    <div class="campo">
+                        <label>Nombre(s):</label>
+                        <input type="text" name="nombre" value="{{ paciente.nombre }}" required>
+                    </div>
+                    <div class="campo">
+                        <label>Apellido Paterno:</label>
+                        <input type="text" name="apellido_p" value="{{ paciente.apellido_paterno }}" required>
+                    </div>
+                    <div class="campo">
+                        <label>Apellido Materno:</label>
+                        <input type="text" name="apellido_m" value="{{ paciente.apellido_materno }}">
+                    </div>
+
+                    <div class="campo">
+                        <label>Género:</label>
+                        <select name="genero">
+                            <option value="M" {% if paciente.genero == 'M' %}selected{% endif %}>Masculino</option>
+                            <option value="F" {% if paciente.genero == 'F' %}selected{% endif %}>Femenino</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Fecha de Nacimiento:</label>
+                        <input type="date" name="nacimiento" value="{{ paciente.fecha_nacimiento|date:'Y-m-d' }}" required>
+                    </div>
+                    <div class="campo">
+                        <label>Teléfono:</label>
+                        <input type="text" name="tel" value="{{ paciente.telefono }}">
+                    </div>
+                    <div class="campo">
+                        <label>Contacto Emergencia:</label>
+                        <input type="text" name="contacto" value="{{ paciente.contacto_emergencia }}">
+                    </div>
+
+                    <div class="campo">
+                        <label>Próxima Cita:</label>
+                        <input type="datetime-local" name="cita" value="{{ paciente.fecha_hora_cita|date:'Y-m-d\TH:i' }}">
+                    </div>
+                    <div class="campo">
+                        <label>Tipo de Registro:</label>
+                        <select name="tipo">
+                            <option value="Particular" {% if paciente.tipo_registro == 'Particular' %}selected{% endif %}>Particular</option>
+                            <option value="Aseguradora" {% if paciente.tipo_registro == 'Aseguradora' %}selected{% endif %}>Aseguradora</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Estado de Carta:</label>
+                        <input type="text" name="carta" value="{{ paciente.estado_carta }}">
+                    </div>
+
+                    <div class="campo campo-full">
+                        <label>Notas y Observaciones:</label>
+                        <textarea name="notas" rows="5">{{ paciente.notas }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn-guardar">
+                        💾 Guardar Cambios Permanentemente
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Principal</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+
+    {% if user.is_staff %}
+    <div class="admin-top-right">
+        <a href="{% url 'lista_usuarios' %}" class="btn-admin">👥 Gestión de Usuarios</a>
+    </div>
+    {% endif %}
+
+    <div class="container">
+        <h1>Control General</h1>
+        <p class="welcome-text">Bienvenido, <strong>{{ user.username }}</strong></p>
+        
+        <div class="menu-botones">
+            <a href="{% url 'registrar_paciente' %}" class="btn-grande">
+                📁 Registrar Nuevo Paciente
+            </a>
+            <a href="{% url 'ver_pacientes' %}" class="btn-grande">
+                🔍 Ver Lista de Pacientes
+            </a>
+            <a href="{% url 'agenda_diaria' %}" class="btn-grande">
+                📅 Ver Agenda</a>
+        </div>
+
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout">Cerrar Sesión</button>
+        </form>
+    </div>
+
+</body>
+</html>
+

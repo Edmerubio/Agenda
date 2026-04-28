@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <link rel="stylesheet" href="{% static 'css/lista_usuarios.css' %}">
+</head>
+<body>
+
+    <div class="container-gestion">
+        <div class="header-gestion">
+            <h1>Usuarios Registrados</h1>
+            <a href="{% url 'crear_usuario' %}" class="btn-nuevo">+ Agregar Nuevo</a>
+        </div>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        <table class="tabla-usuarios">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Rango</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td><strong>{{ u.username }}</strong></td>
+                    <td>
+                        {% if u.is_staff %}
+                            <span class="badge badge-admin">Administrador</span>
+                        {% else %}
+                            <span class="badge badge-user">Empleado</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if u.is_active %}
+                            <span style="color: #28a745;">● Activo</span>
+                        {% else %}
+                            <span style="color: #dc3545;">● Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'cambiar_password' u.id %}" class="btn-accion btn-pass" title="Cambiar Contraseña">🔑</a>
+                        
+                        <a href="{% url 'alternar_estado' u.id %}" 
+                            class="btn-accion {% if u.is_active %}btn-status{% else %}btn-activar{% endif %}"
+                            onclick="return confirm('¿Estás seguro de que deseas cambiar el estado de este usuario?');">
+                            {% if u.is_active %}Desactivar{% else %}Activar{% endif %}
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'index' %}" class="link-volver">← Volver al Panel</a>
+    </div>
+
+</body>
+</html>

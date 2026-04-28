@@ -1,0 +1,101 @@
+/* static/css/estilos.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Necesario para ubicar el botón de admin */
+}
+
+/* --- Botón de Administrador (Arriba Derecha) --- */
+.admin-top-right {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.btn-admin {
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-admin:hover {
+    background-color: #218838;
+}
+
+/* --- Contenedor Principal --- */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.welcome-text {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* --- Botones Grandes Centrales --- */
+.menu-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn-grande {
+    display: block;
+    padding: 25px; /* Más acolchado para que sean grandes */
+    background-color: #2a5298;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+    box-shadow: 0 4px 15px rgba(42, 82, 152, 0.2);
+}
+
+.btn-grande:hover {
+    background-color: #1e3c72;
+    transform: scale(1.02); /* Efecto de aumento sutil */
+}
+
+/* --- Botón de Salida --- */
+.btn-logout {
+    margin-top: 30px;
+    background: none;
+    border: none;
+    color: #d9534f;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-logout:hover {
+    color: #c9302c;
+}

@@ -1,0 +1,116 @@
+/* ESTRUCTURA GENERAL */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+.layout-agenda {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+}
+
+/* SIDEBAR (IZQUIERDA) */
+.sidebar {
+    background: #1e3c72;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+#calendario-visual {
+    background: white !important;
+    color: #333 !important;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 15px 0;
+    max-width: 280px;
+    font-size: 0.6rem !important;
+}
+
+.resumen-dia { margin-bottom: 20px; }
+.resumen-dia h3 { font-size: 1.1rem; color: #4ade80; }
+.contador { font-size: 0.9rem; opacity: 0.8; }
+
+/* BOTONES DEL LADO IZQUIERDO (CORREGIDOS) */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto; /* Los empuja al fondo */
+}
+
+.btn-sidebar {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: 0.3s;
+}
+
+.btn-sidebar:hover { background: rgba(255,255,255,0.2); }
+
+.btn-sidebar.primary {
+    background: #4ade80;
+    color: #1e3c72;
+    font-weight: bold;
+    border: none;
+}
+
+/* CONTENIDO PRINCIPAL (DERECHA) */
+.lista-citas {
+    background: #f1f5f9;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.lista-citas h1 {
+    color: #1e3c72;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* TARJETAS DE PACIENTES (CORREGIDAS) */
+.tarjeta-cita {
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+summary {
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hora {
+    background: #2a5298;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.nombre-paciente {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.detalle-contenido {
+    padding: 20px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    line-height: 1.6;
+}

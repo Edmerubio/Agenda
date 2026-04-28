@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENDA</title>
+    <link rel="stylesheet" href="{% static 'css/agenda_interactiva.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="layout-agenda">
+    <aside class="sidebar">
+        <h2>Agenda</h2>
+        
+        <div id="calendario-visual"></div>
+        
+        <div class="resumen-dia">
+            <h3>{{ dia_seleccionado|date:"D d \d\e F" }}</h3>
+            <span class="contador">{{ citas.count }} Paciente(s) registrados</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'ver_pacientes' %}" class="btn-sidebar">📋 Directorio General</a>
+            <a href="{% url 'registrar_paciente' %}" class="btn-sidebar primary">+ Nuevo Registro</a>
+            <a href="{% url 'index' %}" class="btn-sidebar" style="border:none; opacity: 0.7;">← Inicio</a>
+        </nav>
+    </aside>
+
+    <main class="lista-citas">
+        <header class="header-main">
+            <h1>Citas: {{ dia_seleccionado|date:"d/m/Y" }}</h1>
+        </header>
+
+        {% for cita in citas %}
+            <details class="tarjeta-cita">
+                <summary>
+                    <span class="hora">{{ cita.fecha_hora_cita|date:"H:i" }}</span>
+                    <span class="nombre-paciente">{{ cita.nombre }} {{ cita.apellido_paterno }}</span>
+                </summary>
+                <div class="detalle-contenido">
+                    <div class="grid-detalle">
+                        <p><strong>Apellido Materno:</strong> {{ cita.apellido_materno }}</p>
+                        <p><strong>Género:</strong> {{ cita.get_genero_display }}</p>
+                        <p><strong>Teléfono:</strong> {{ cita.telefono }}</p>
+                        <p><strong>Tipo de Registro:</strong> {{ cita.tipo_registro }}</p>
+                        <p><strong>Estatus Carta:</strong> {{ cita.estado_carta }}</p>
+                        <p class="full"><strong>Notas:</strong> {{ cita.notas|default:"Sin observaciones registradas." }}</p>
+                    </div>
+                </div>
+            </details>
+        {% empty %}
+            <div class="vacio">
+                <p>No hay pacientes registrados para el día seleccionado.</p>
+            </div>
+        {% endfor %}
+    </main>
+</div>
+
+{{ dias_con_citas|json_script:"data-citas" }}
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<script src="{% static 'js/agenda.js' %}"></script>
+
+</body>
+</html>

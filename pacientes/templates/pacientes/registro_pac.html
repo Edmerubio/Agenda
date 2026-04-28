@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+    <link rel="stylesheet" href="{% static 'css/registro_pac.css' %}">
+</head>
+<body>
+
+<div class="container-paciente">
+    <h1>Registro de Paciente</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="grid-form">
+            <div class="grupo-input">
+                <label>Nombre(s)</label>
+                <input type="text" name="nombre" required>
+            </div>
+            <div class="grupo-input">
+                <label>Apellido Paterno</label>
+                <input type="text" name="apellido_p" required>
+            </div>
+            <div class="grupo-input">
+                <label>Apellido Materno</label>
+                <input type="text" name="apellido_m" required>
+            </div>
+            <div class="grupo-input">
+                <label>Género</label>
+                <select name="genero" required>
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+                </select>
+            </div>
+            <div class="grupo-input">
+                <label>Fecha de Nacimiento</label>
+                <input type="date" name="nacimiento" required>
+            </div>
+
+            <div class="grupo-input">
+                <label>Teléfono</label>
+                <input type="tel" name="tel" required>
+            </div>
+            <div class="grupo-input">
+                <label>Contacto de Emergencia</label>
+                <input type="text" name="contacto" placeholder="Nombre y parentesco">
+            </div>
+
+            <div class="grupo-input">
+                <label>Tipo de Registro</label>
+                <select name="tipo" required>
+                <option value="">-- Seleccione Tipo --</option>
+                <option value="Empresa">Empresa</option>
+                <option value="Aseguradora">Aseguradora</option>
+                <option value="Particular">Particular</option>
+                </select>
+            </div>
+            <div class="grupo-input">
+                <label>Estatus de Carta Pase</label>
+                <select name="carta" required>
+                    <option value="Sin Carta">Sin Carta</option>
+                    <option value="Enviada">Enviada</option>
+                    <option value="Pagado">Pagado</option>
+                    <option value="A Cobro">A Cobro</option>
+                </select>
+            </div>
+
+            <div class="grupo-input full-width">
+                <label>Fecha y Hora de la Cita</label>
+                <input type="datetime-local" name="cita" required>
+            </div>
+
+            <div class="grupo-input full-width">
+                <label>Notas Adicionales</label>
+                <textarea name="notas" rows="3"></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-guardar">Registrar Paciente y Cita</button>
+        <a href="{% url 'index' %}" class="btn-cancelar">Volver al Inicio</a>
+    </form>
+    <div class="contenedor-recientes" style="margin-top: 20px;">
+    <h3>Últimos Pacientes Registrados</h3>
+    <ul>
+        {% for paciente in ultimos_3 %}
+            <li>{{ paciente.nombre }} {{ paciente.apellido_paterno }} - Cita: {{ paciente.fecha_hora_cita }}</li>
+        {% empty %}
+            <li>No hay pacientes registrados aún.</li>
+        {% endfor %}
+    </ul>
+</div>
+</div>
+
+
+</body>
+</html>

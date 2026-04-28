@@ -1,0 +1,152 @@
+/* static/css/gestion_usuarios.css */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container-gestion {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Encabezado con título y botón de agregar */
+.header-gestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.header-gestion h1 {
+    color: #333;
+    font-size: 1.8rem;
+}
+
+.btn-nuevo {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-nuevo:hover {
+    background-color: #218838;
+}
+
+/* Estilos de la Tabla */
+.tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.tabla-usuarios th {
+    background-color: #f8f9fa;
+    color: #555;
+    padding: 15px;
+    text-align: left;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.tabla-usuarios td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    vertical-align: middle;
+}
+
+/* Etiquetas de rango (Admin/User) */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-admin {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+}
+
+.badge-user {
+    background-color: #f5f5f5;
+    color: #616161;
+}
+
+/* Botones de acción (Iconos) */
+.btn-accion {
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    display: inline-block;
+    transition: opacity 0.3s;
+}
+
+.btn-accion:hover {
+    opacity: 0.8;
+}
+
+.btn-pass { background-color: #2a5298; }
+.btn-status { background-color: #6c757d; }
+.btn-activar { background-color: #28a745; }
+
+/* Enlace inferior */
+.link-volver {
+    display: inline-block;
+    margin-top: 10px;
+    color: #2a5298;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link-volver:hover {
+    text-decoration: underline;
+}
+
+/* Agrega esto a gestion_usuarios.css si no lo tienes */
+.messages {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+}

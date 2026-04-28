@@ -1,0 +1,127 @@
+/* static/css/lista_pacientes.css */
+:root {
+    --azul-oscuro: #1e3c72;
+    --azul-claro: #2a5298;
+    --verde: #28a745;
+    --fondo: #f8fafc;
+}
+
+body {
+    background-color: var(--fondo);
+    margin: 0;
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container-lista {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.header-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 20px;
+}
+
+.titulo-seccion h1 { color: var(--azul-oscuro); margin: 0; font-size: 1.8rem; }
+.titulo-seccion p { color: #64748b; margin-top: 5px; }
+
+.btn-primario, .btn-secundario {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.btn-primario { background: var(--verde); color: white; }
+.btn-secundario { background: var(--azul-claro); color: white; margin-right: 10px; }
+
+/* Tabla */
+.tabla-contenedor { overflow-x: auto; }
+
+.tabla-pacientes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-pacientes th {
+    text-align: left;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 15px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.tabla-pacientes td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.nombre-destacado { display: block; font-weight: bold; color: var(--azul-oscuro); }
+small { color: #94a3b8; }
+
+/* Badges */
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.badge.particular { background: #dcfce7; color: #166534; }
+.badge.aseguradora { background: #dbeafe; color: #1e40af; }
+.badge.empresa { background: #fef3c7; color: #92400e; }
+
+.btn-icono { text-decoration: none; font-size: 1.2rem; margin-right: 10px; }
+
+/* Footer */
+.footer-lista {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link-atras { color: var(--azul-claro); text-decoration: none; font-weight: bold; }
+.total { color: #64748b; font-size: 0.9rem; }
+
+/* Estilos para las alertas de mensajes */
+.contenedor-alertas {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Color si es éxito (verde) */
+.alerta-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Color si es error o advertencia (rojo) */
+.alerta-error, .alerta-warning {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}

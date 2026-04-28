@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de Pacientes</title>
+    <link rel="stylesheet" href="{% static 'css/lista_pacientes.css' %}">
+</head>
+<body>
+
+    <div class="container-lista">
+        <header class="header-lista">
+            <div class="titulo-seccion">
+                <h1>Directorio de Pacientes</h1>
+                <p>Gestiona la información general de todos los registros activos en el sistema.</p>
+            </div>
+            <div class="botones-header">
+                <a href="{% url 'agenda_diaria' %}" class="btn-secundario">📅 Ver Agenda</a>
+                <a href="{% url 'registrar_paciente' %}" class="btn-primario">+ Nuevo Paciente</a>
+            </div>
+        </header>
+
+        {% if messages %}
+        <div class="contenedor-alertas">
+            {% for message in messages %}
+            <div class="alert alerta-{{ message.tags }}">
+                {{ message }}
+            </div>
+                {% endfor %}
+        </div>
+                {% endif %}
+
+        <div class="tabla-contenedor">
+            <table class="tabla-pacientes">
+                <thead>
+                    <tr>
+                        <th>Nombre Completo</th>
+                        <th>Género</th>
+                        <th>Teléfono</th>
+                        <th>Tipo de Registro</th>
+                        <th>Última/Próxima Cita</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pacientes %}
+                    <tr>
+                        <td>
+                            <span class="nombre-destacado">{{ p.nombre }} {{ p.apellido_paterno }}</span>
+                            <small style="display: block; color: #666;">{{ p.apellido_materno }}</small>
+                        </td>
+                        <td>{{ p.get_genero_display }}</td>
+                        <td>{{ p.telefono }}</td>
+                        <td>
+                            <span class="badge {{ p.tipo_registro|lower }}">
+                                {{ p.tipo_registro }}
+                            </span>
+                        </td>
+                        <td>{{ p.fecha_hora_cita|date:"d/m/Y H:i" }}</td>
+                        <td class="celda-acciones">
+                            <a href="{% url 'editar_paciente' p.id %}" class="btn-icono" title="Editar">✏️</a>
+                            
+                            <a href="{% url 'eliminar_paciente' p.id %}" 
+                            class="btn-icono btn-eliminar" 
+                            title="Eliminar" 
+                            onclick="return confirm('⚠️ ¿Estás seguro de que deseas borrar DEFINITIVAMENTE a {{ p.nombre }}? Esta acción no se puede deshacer.');">
+                            🗑️
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="vacio">
+                            No hay pacientes registrados en el sistema actualmente.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="footer-lista">
+            <a href="{% url 'index' %}" class="link-atras">← Volver al Menú Principal</a>
+            <span class="total">Total: <strong>{{ pacientes.count }}</strong> registros</span>
+        </footer>
+    </div>
+
+</body>
+</html>

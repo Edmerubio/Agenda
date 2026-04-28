@@ -1,0 +1,96 @@
+/* static/css/editar_paciente.css */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+.layout-edicion {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+}
+
+/* SIDEBAR IZQUIERDO */
+.sidebar-edicion {
+    background: #1e3c72;
+    color: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-edicion h2 { margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+.info-paciente { margin-bottom: 30px; }
+.info-paciente label { font-size: 0.8rem; opacity: 0.7; display: block; }
+.info-paciente strong { font-size: 1.2rem; color: #4ade80; }
+
+.btn-volver {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-top: auto;
+}
+
+/* CONTENIDO DERECHO (FORMULARIO) */
+.main-edicion {
+    background: #f1f5f9;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.titulo-edicion { color: #1e3c72; margin-bottom: 30px; font-size: 1.8rem; }
+
+.contenedor-form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* GRID DE 3 COLUMNAS */
+.grid-campos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.campo { display: flex; flex-direction: column; }
+
+.campo label {
+    font-weight: bold;
+    color: #1e3c72;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.campo input, .campo select, .campo textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.campo input:focus { border-color: #4ade80; outline: none; }
+
+/* NOTAS A TODO ANCHO */
+.campo-full { grid-column: span 3; }
+
+/* BOTÓN GUARDAR */
+.btn-guardar {
+    grid-column: span 3;
+    background: #4ade80;
+    color: #1e3c72;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.btn-guardar:hover { background: #22c55e; }

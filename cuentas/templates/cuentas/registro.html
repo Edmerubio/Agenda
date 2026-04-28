@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de usuario</title>
+    <link rel="stylesheet" href="{% static 'css/registro.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar Usuario</h1>
+        <p style="margin-bottom: 20px;">Administrador</p>
+
+    {% if messages %}
+    {% for message in messages %}
+        {% if 'error' in message.tags %}
+            <p style="color: red; font-size: 0.9rem;">
+        {% else %}
+            <p style="color: green; font-size: 0.9rem;">
+        {% endif %}
+                {{ message }}
+            </p>
+    {% endfor %}
+{% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="grupo-input">
+                <label>Nombre de Usuario</label>
+                <input type="text" name="usuario" placeholder="Ej: JuanPerez22" required>
+            </div>
+
+            <div class="grupo-input">
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="Mínimo 8 caracteres" required>
+            </div>
+
+            <div class="grupo-input">
+                <label>Confirmar Contraseña</label>
+                <input type="password" name="confirm_password" placeholder="Repite la contraseña" required>
+            </div>
+            <div class="grupo-input" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" name="es_admin" id="id_es_admin" style="width: auto;">
+                <label for="id_es_admin" style="margin-bottom: 0;">¿Asignar permisos de Administrador?</label>
+            </div>
+            <button type="submit" class="btn-grande" style="background-color: #28a745; margin-top: 20px; border: none; width: 100%;">
+                Guardar Nuevo Usuario
+            </button>
+        </form>
+
+        <a href="{% url 'index' %}" class="btn-logout" style="display: inline-block; margin-top: 20px;">Cancelar y Volver</a>
+    </div>
+</body>
+</html>
